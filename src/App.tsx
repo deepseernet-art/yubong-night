@@ -86,7 +86,7 @@ export default function App() {
     let allStudents: Student[] = [];
 
     try {
-      const ai = new GoogleGenAI({ apiKey: (import.meta as any).env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '' });
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
       
       for (let i = 0; i < imageFiles.length; i++) {
         // Add a small delay between files to avoid hitting rate limits too quickly
@@ -153,7 +153,7 @@ export default function App() {
       if (err.message?.includes('429') || err.message?.includes('RESOURCE_EXHAUSTED') || errorStr.includes('429') || errorStr.includes('RESOURCE_EXHAUSTED')) {
         errorMessage = 'API 사용량이 초과되었습니다. 잠시 후 다시 시도해 주세요. (무료 버전은 분당 요청 횟수가 제한되어 있습니다.)';
       } else if (err.message) {
-        errorMessage += ` (${err.message})`;
+        errorMessage = err.message;
       }
       
       setError(errorMessage);
